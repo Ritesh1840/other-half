@@ -1,0 +1,219 @@
+{
+  "app": {
+    "title": "other half",
+    "tagline": [
+      "4 poses",
+      "1 song",
+      "2 cities"
+    ],
+    "description": "Take your half of every photo to the song, then send the link. Your friend finishes each pose on the same beat, from wherever they are.",
+    "poseCount": 4,
+    "countdownBeats": 3,
+    "photoAspectRatio": "3:4",
+    "captureWidth": 600,
+    "captureHeight": 800
+  },
+  "songs": [
+    {
+      "id": "winter-heart",
+      "title": "winter heart",
+      "subtitle": "warm holiday synth \u00b7 108 bpm",
+      "bpm": 108,
+      "audioSrc": "assets/audio/winter-heart.wav",
+      "defaultCaption": "last winter i gave u my heart",
+      "beatLines": [
+        "last winter i gave u my heart",
+        "same beat from two cities away",
+        "meet me right across the seam",
+        "hold this frame until next year"
+      ]
+    },
+    {
+      "id": "midnight-train",
+      "title": "midnight train",
+      "subtitle": "dreamy lo-fi keys \u00b7 96 bpm",
+      "bpm": 96,
+      "audioSrc": "assets/audio/midnight-train.wav",
+      "defaultCaption": "two time zones, one quiet song",
+      "beatLines": [
+        "two time zones, one quiet song",
+        "windows lit past midnight",
+        "lean in on the fourth count",
+        "wish you were on this side"
+      ]
+    },
+    {
+      "id": "golden-hour",
+      "title": "golden hour",
+      "subtitle": "indie pop clap \u00b7 116 bpm",
+      "bpm": 116,
+      "audioSrc": "assets/audio/golden-hour.wav",
+      "defaultCaption": "saved you the other half",
+      "beatLines": [
+        "saved you the other half",
+        "catch the light on three",
+        "same laugh through the lens",
+        "keep this strip in your pocket"
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "id": "half-heart",
+      "name": "half heart",
+      "cue": "raise your inside hand to meet theirs at the seam",
+      "guide": "assets/images/pose-guides/pose-1.svg"
+    },
+    {
+      "id": "shoulder-lean",
+      "name": "shoulder lean",
+      "cue": "lean softly toward the center line",
+      "guide": "assets/images/pose-guides/pose-2.svg"
+    },
+    {
+      "id": "peace-smile",
+      "name": "peace & smile",
+      "cue": "flash a peace sign and look right at the lens",
+      "guide": "assets/images/pose-guides/pose-3.svg"
+    },
+    {
+      "id": "look-over",
+      "name": "look over",
+      "cue": "glance sideways toward their half of the photo",
+      "guide": "assets/images/pose-guides/pose-4.svg"
+    },
+    {
+      "id": "high-five",
+      "name": "across the seam",
+      "cue": "reach your palm up to meet theirs in the middle",
+      "guide": "assets/images/pose-guides/pose-5.svg"
+    },
+    {
+      "id": "chin-rest",
+      "name": "chin rest",
+      "cue": "rest your chin on your hands and smile warm",
+      "guide": "assets/images/pose-guides/pose-6.svg"
+    }
+  ],
+  "defaultPoseIds": [
+    "half-heart",
+    "shoulder-lean",
+    "peace-smile",
+    "look-over"
+  ],
+  "stripThemes": [
+    {
+      "id": "cream",
+      "label": "classic cream",
+      "paper": "#FDFBF7",
+      "ink": "#1C1917",
+      "muted": "#726A61",
+      "accent": "#C83E37",
+      "border": "#E3DCD0"
+    },
+    {
+      "id": "noir",
+      "label": "ink noir",
+      "paper": "#181615",
+      "ink": "#F6F2EA",
+      "muted": "#A39B90",
+      "accent": "#E05A50",
+      "border": "#302C29"
+    },
+    {
+      "id": "cherry",
+      "label": "cherry press",
+      "paper": "#7C2020",
+      "ink": "#FDF8F3",
+      "muted": "#E9C5C2",
+      "accent": "#FFD8A8",
+      "border": "#9A3434"
+    },
+    {
+      "id": "film",
+      "label": "warm film",
+      "paper": "#EFE6D5",
+      "ink": "#29221C",
+      "muted": "#7A6B5D",
+      "accent": "#B54135",
+      "border": "#D5C6AE"
+    }
+  ],
+  "filters": [
+    {
+      "id": "kodak-portra-400",
+      "label": "Kodak Portra 400",
+      "collection": "film"
+    },
+    {
+      "id": "kodak-gold-200",
+      "label": "Kodak Gold 200",
+      "collection": "film"
+    },
+    {
+      "id": "fuji-classic-chrome",
+      "label": "Fuji Classic Chrome",
+      "collection": "film"
+    },
+    {
+      "id": "vintage-90s",
+      "label": "Vintage 90s",
+      "collection": "film"
+    },
+    {
+      "id": "cinemood",
+      "label": "CineMood",
+      "collection": "cinematic"
+    },
+    {
+      "id": "midnight-blue",
+      "label": "Midnight Blue",
+      "collection": "cinematic"
+    },
+    {
+      "id": "noir",
+      "label": "Noir",
+      "collection": "cinematic"
+    },
+    {
+      "id": "dream-glow",
+      "label": "Dream Glow",
+      "collection": "soft"
+    },
+    {
+      "id": "creamy-pastel",
+      "label": "Creamy Pastel",
+      "collection": "soft"
+    },
+    {
+      "id": "soft-matte",
+      "label": "Soft Matte",
+      "collection": "soft"
+    },
+    {
+      "id": "golden-hour",
+      "label": "Golden Hour",
+      "collection": "soft"
+    },
+    {
+      "id": "natural",
+      "label": "Natural",
+      "collection": "classic"
+    },
+    {
+      "id": "black-and-white",
+      "label": "Black & White",
+      "collection": "classic"
+    },
+    {
+      "id": "polaroid",
+      "label": "Polaroid",
+      "collection": "classic"
+    },
+    {
+      "id": "winter-haze",
+      "label": "Winter Haze",
+      "collection": "classic"
+    }
+  ]
+}
