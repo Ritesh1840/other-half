@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="132" cy="96" r="28" stroke-dasharray="6 5" opacity="0.85"/>
+  <path d="M62 228 C78 176 106 152 142 150 C168 148 186 164 196 192" stroke-dasharray="6 5" opacity="0.85"/>
+  <path d="M156 72 Q174 64 192 72" stroke="#C83E37" stroke-width="2.5"/>
+  <path d="M185 67 L193 72 L185 77" stroke="#C83E37" stroke-width="2.5"/>
+</svg>
