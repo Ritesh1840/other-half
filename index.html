@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F3EC" />
+  <meta name="description" content="other half — Take your half of every 3:4 photo to the song with aesthetic film filters, then send the QR code. Your friend scans and finishes each pose on the same beat." />
+  <title>other half</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Persistent Minimal Header -->
+    <header class="top-bar">
+      <button type="button" id="btn-brand-home" class="brand-wordmark" aria-label="other half home">
+        <span class="star-glyph" aria-hidden="true">★</span>
+        <span>other half</span>
+      </button>
+
+      <div class="top-bar-actions">
+        <button type="button" id="btn-music-toggle" class="icon-pill" aria-label="Toggle music playback" aria-pressed="false">
+          <span class="music-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span id="music-toggle-label">play song</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-stage" id="main-stage">
+      <!-- ============================================================
+           VIEW 1: LANDING / INVITE ENTRY
+           ============================================================ -->
+      <section id="view-landing" class="view is-active" aria-labelledby="landing-title">
+        <div class="landing-card">
+          <div class="hero-strip-preview" aria-hidden="true">
+            <div class="mini-strip mini-strip-left">
+              <div class="mini-frame"><span class="mini-tag">your half</span></div>
+              <div class="mini-frame"></div>
+              <div class="mini-frame"></div>
+              <div class="mini-frame"></div>
+              <div class="mini-foot">★ 1/2</div>
+            </div>
+            <div class="mini-strip mini-strip-right">
+              <div class="mini-frame"><span class="mini-tag">their half</span></div>
+              <div class="mini-frame"></div>
+              <div class="mini-frame"></div>
+              <div class="mini-frame"></div>
+              <div class="mini-foot">2/2 ★</div>
+            </div>
+          </div>
+
+          <h1 id="landing-title" class="display-title">other half</h1>
+
+          <div class="meta-pills" aria-label="Experience overview">
+            <span class="meta-star" aria-hidden="true">★</span>
+            <span>4 poses</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>1 song</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>2 cities</span>
+          </div>
+
+          <p id="landing-description" class="lead-copy">
+            Take your half of every photo to the song, then send the QR code. Your friend scans it and finishes each pose on the same beat, from wherever they are.
+          </p>
+
+          <!-- Friend Invite Banner (visible only when opening a friend's shared QR/link) -->
+          <div id="invite-banner" class="invite-banner hidden" role="status">
+            <div class="invite-banner-head">
+              <span class="star-glyph" aria-hidden="true">★</span>
+              <strong id="invite-banner-title">your friend left their half waiting</strong>
+            </div>
+            <p id="invite-banner-meta" class="invite-banner-meta"></p>
+            <div id="invite-preview-thumbs" class="invite-preview-thumbs"></div>
+          </div>
+
+          <!-- Primary CTA Stack -->
+          <div class="cta-stack">
+            <button type="button" id="btn-landing-start" class="btn btn-primary btn-lg">
+              Start
+            </button>
+            <button type="button" id="btn-landing-customize" class="btn btn-secondary">
+              Choose song &amp; poses
+            </button>
+            <label for="input-scan-qr-image" id="label-scan-qr" class="btn btn-outline" role="button" tabindex="0">
+              Open friend's QR image
+            </label>
+            <input type="file" id="input-scan-qr-image" accept="image/*" class="sr-only" />
+            <button type="button" id="btn-landing-resume" class="btn btn-ghost hidden">
+              Resume saved session
+            </button>
+            <button type="button" id="btn-landing-start-own" class="btn btn-ghost hidden">
+              Start your own
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           VIEW 2: SONG, POSES & DETAILS SETUP
+           ============================================================ -->
+      <section id="view-setup" class="view" aria-labelledby="setup-title" hidden>
+        <div class="panel-header">
+          <button type="button" id="btn-setup-back" class="btn-back" aria-label="Back to start">
+            ← back
+          </button>
+          <span class="step-label">setup</span>
+        </div>
+
+        <h2 id="setup-title" class="section-title">set the beat &amp; poses</h2>
+
+        <!-- Song Selection -->
+        <div class="setup-block">
+          <div class="block-label-row">
+            <label class="block-label">1. pick a song</label>
+            <span class="block-hint">tap preview to hear the beat</span>
+          </div>
+          <div id="song-list" class="choice-list" role="radiogroup" aria-label="Select a song"></div>
+        </div>
+
+        <!-- 4-Pose Selection -->
+        <div class="setup-block">
+          <div class="block-label-row">
+            <label class="block-label">2. pick 4 poses</label>
+            <span id="pose-count-badge" class="mono-badge">4/4 selected</span>
+          </div>
+          <div id="pose-grid" class="pose-grid" role="group" aria-label="Select 4 poses"></div>
+        </div>
+
+        <!-- Strip Style & City Details -->
+        <div class="setup-block">
+          <label class="block-label">3. strip details (optional)</label>
+          <div class="input-row">
+            <div class="field-group">
+              <label for="input-city-a" class="field-label">your city / name</label>
+              <input type="text" id="input-city-a" class="text-input" maxlength="24" placeholder="e.g. kolkata" autocomplete="off" />
+            </div>
+            <div class="field-group">
+              <label for="input-city-b" class="field-label">their city / name</label>
+              <input type="text" id="input-city-b" class="text-input" maxlength="24" placeholder="e.g. seoul" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="input-caption" class="field-label">strip lyric / note</label>
+            <input type="text" id="input-caption" class="text-input" maxlength="48" placeholder="last winter i gave u my heart" autocomplete="off" />
+          </div>
+
+          <div class="theme-picker-row">
+            <span class="field-label">strip paper</span>
+            <div id="setup-theme-swatches" class="swatch-row" role="radiogroup" aria-label="Strip paper style"></div>
+          </div>
+        </div>
+
+        <div class="sticky-bottom-bar">
+          <button type="button" id="btn-setup-continue" class="btn btn-primary btn-lg">
+            Open camera
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           VIEW 3: SPLIT-FRAME 3:4 BEAT-SYNCED CAPTURE & FILTER STUDIO
+           ============================================================ -->
+      <section id="view-capture" class="view" aria-labelledby="capture-pose-name" hidden>
+        <div class="capture-top">
+          <button type="button" id="btn-capture-back" class="btn-back" aria-label="Back">
+            ← back
+          </button>
+          <div class="capture-counter-wrap">
+            <span id="capture-counter" class="mono-counter">1/4</span>
+            <span id="capture-pose-name" class="pose-pill">half heart</span>
+            <span class="ratio-badge" title="Strict 3:4 portrait ratio">3:4</span>
+          </div>
+          <button type="button" id="btn-toggle-guide" class="icon-chip is-active" aria-pressed="true" title="Toggle pose silhouette guide">
+            guide
+          </button>
+        </div>
+
+        <!-- Split Booth Frame (Strict 3:4 Left + 3:4 Right = 3:2) -->
+        <div class="booth-stage">
+          <div id="split-frame" class="split-frame" data-active-side="left">
+            <!-- Left Half (Person 1 — Strict 3:4 Portrait) -->
+            <div id="half-left" class="frame-half frame-half-left">
+              <span class="half-label" id="label-left">your half</span>
+              <video id="camera-video-left" class="camera-feed is-mirrored" autoplay playsinline muted></video>
+              <div id="live-overlay-left" class="live-filter-overlay hidden" aria-hidden="true"></div>
+              <img id="captured-img-left" class="captured-preview hidden" alt="Left half 3:4 photo" />
+              <span id="compare-badge-left" class="compare-pill hidden">original</span>
+              <div id="placeholder-left" class="half-placeholder hidden">
+                <span class="placeholder-note">waiting for camera</span>
+              </div>
+              <img id="guide-left" class="pose-guide-overlay" src="assets/images/pose-guides/pose-1.svg" alt="" aria-hidden="true" />
+            </div>
+
+            <!-- Center Seam -->
+            <div class="center-seam" aria-hidden="true"></div>
+
+            <!-- Right Half (Person 2 — Strict 3:4 Portrait) -->
+            <div id="half-right" class="frame-half frame-half-right">
+              <span class="half-label" id="label-right">their half</span>
+              <video id="camera-video-right" class="camera-feed is-mirrored hidden" autoplay playsinline muted></video>
+              <div id="live-overlay-right" class="live-filter-overlay hidden" aria-hidden="true"></div>
+              <img id="captured-img-right" class="captured-preview hidden" alt="Right half 3:4 photo" />
+              <span id="compare-badge-right" class="compare-pill hidden">original</span>
+              <div id="placeholder-right" class="half-placeholder">
+                <span class="placeholder-note">their half waits for the QR scan</span>
+              </div>
+              <img id="guide-right" class="pose-guide-overlay is-flipped" src="assets/images/pose-guides/pose-1.svg" alt="" aria-hidden="true" />
+            </div>
+
+            <!-- Countdown & Flash Overlays -->
+            <div id="countdown-overlay" class="countdown-overlay hidden" aria-live="assertive">
+              <span id="countdown-number" class="countdown-number">3</span>
+            </div>
+            <div id="shutter-flash" class="shutter-flash" aria-hidden="true"></div>
+          </div>
+
+          <!-- Pose Cue & Lyric Bar -->
+          <div class="beat-bar">
+            <div class="beat-dots" id="beat-dots" aria-hidden="true">
+              <span class="beat-dot"></span>
+              <span class="beat-dot"></span>
+              <span class="beat-dot"></span>
+              <span class="beat-dot"></span>
+            </div>
+            <p id="capture-lyric-line" class="lyric-line">last winter i gave u my heart</p>
+            <p id="capture-pose-cue" class="pose-cue">raise your inside hand to meet theirs at the seam</p>
+          </div>
+        </div>
+
+        <!-- Professional 15-Filter Panel (Works LIVE before capture & POST-CAPTURE non-destructively!) -->
+        <div class="filter-studio-card" id="capture-filter-studio">
+          <div class="filter-studio-head">
+            <div class="filter-mode-meta">
+              <span id="capture-filter-mode-badge" class="filter-mode-badge">live filter</span>
+              <strong id="capture-filter-active-name" class="filter-active-name">Natural</strong>
+            </div>
+            <div class="filter-head-actions">
+              <button type="button" id="btn-capture-compare" class="mini-action-btn hidden" aria-pressed="false" title="Compare original vs filtered">
+                compare
+              </button>
+              <button type="button" id="btn-capture-filter-reset" class="mini-action-btn" title="Reset filter to Natural">
+                reset
+              </button>
+              <button type="button" id="btn-capture-save-single" class="mini-action-btn hidden" title="Download this 3:4 photo">
+                save 3:4
+              </button>
+            </div>
+          </div>
+
+          <div id="capture-filter-tabs" class="filter-tabs" role="tablist" aria-label="Filter collections"></div>
+
+          <div class="filter-rail-wrap">
+            <button type="button" id="btn-capture-rail-prev" class="rail-nav-btn" aria-label="Scroll filters left">‹</button>
+            <div id="capture-filter-strip" class="filter-strip" role="radiogroup" aria-label="Choose a photo filter"></div>
+            <button type="button" id="btn-capture-rail-next" class="rail-nav-btn" aria-label="Scroll filters right">›</button>
+          </div>
+
+          <!-- Intensity Slider (0-100%) -->
+          <div class="intensity-row" id="capture-intensity-row">
+            <label for="range-capture-intensity" class="zoom-label">intensity</label>
+            <input type="range" id="range-capture-intensity" class="zoom-slider" min="0" max="100" step="1" value="100" aria-label="Filter intensity percentage" />
+            <span id="capture-intensity-val" class="zoom-value">100%</span>
+          </div>
+        </div>
+
+        <!-- 4-Slot Progress Film Strip Selector -->
+        <div id="slot-selector" class="slot-selector" role="tablist" aria-label="Pose slots"></div>
+
+        <!-- Capture Controls -->
+        <div class="capture-controls">
+          <div class="capture-main-row">
+            <button type="button" id="btn-capture-auto" class="btn btn-primary btn-lg">
+              Shoot on the beat
+            </button>
+            <button type="button" id="btn-capture-single" class="btn btn-secondary">
+              Snap 1/4
+            </button>
+          </div>
+
+          <div class="camera-zoom-row">
+            <button type="button" id="btn-fit-mode" class="chip-btn" aria-pressed="false" title="Toggle wide uncropped camera view vs 3:4 fill crop">
+              wide: off
+            </button>
+            <label for="range-camera-zoom" class="zoom-label">zoom</label>
+            <input type="range" id="range-camera-zoom" class="zoom-slider" min="0.75" max="1.60" step="0.05" value="1.00" aria-label="Camera zoom level" />
+            <span id="zoom-value-label" class="zoom-value">1.0×</span>
+          </div>
+
+          <div class="capture-utility-row">
+            <button type="button" id="btn-flip-mirror" class="chip-btn" title="Mirror camera preview">
+              mirror: on
+            </button>
+            <button type="button" id="btn-switch-camera" class="chip-btn" title="Switch front or rear camera">
+              flip cam
+            </button>
+            <label for="input-photo-upload" class="chip-btn upload-chip" role="button" tabindex="0">
+              upload photo
+            </label>
+            <input type="file" id="input-photo-upload" accept="image/*" class="sr-only" />
+            <button type="button" id="btn-demo-shot" class="chip-btn" title="Generate a sample 3:4 portrait without a camera">
+              demo shot
+            </button>
+          </div>
+
+          <div id="camera-status-bar" class="camera-status hidden" role="status"></div>
+
+          <div id="capture-finish-row" class="capture-finish-row hidden">
+            <button type="button" id="btn-capture-done" class="btn btn-accent btn-lg">
+              Generate QR &amp; send →
+            </button>
+            <button type="button" id="btn-capture-retake-all" class="btn btn-ghost">
+              Retake
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           VIEW 4: HALF-COMPLETE HANDOFF (PERSON 1 -> QR CODE CARD)
+           ============================================================ -->
+      <section id="view-handoff" class="view" aria-labelledby="handoff-title" hidden>
+        <div class="handoff-header">
+          <span class="star-pill">★ your half is ready</span>
+          <h2 id="handoff-title" class="section-title">send this QR to your other half</h2>
+          <p class="section-subcopy">
+            Download or share the QR card — your friend just scans it with their phone camera to finish their half on the same beat.
+          </p>
+        </div>
+
+        <!-- Toggle between QR Card preview & Half Strip preview -->
+        <div class="handoff-tabs" role="tablist" aria-label="Handoff preview switcher">
+          <button type="button" id="btn-handoff-tab-qr" class="chip-btn is-active" role="tab" aria-selected="true">
+            QR card
+          </button>
+          <button type="button" id="btn-handoff-tab-strip" class="chip-btn" role="tab" aria-selected="false">
+            your half strip
+          </button>
+        </div>
+
+        <div class="strip-canvas-stage">
+          <img id="handoff-qr-preview" class="qr-preview-img" alt="Scannable QR card for your friend to finish their half" />
+          <img id="handoff-strip-preview" class="strip-preview-img hidden" alt="Preview of your half of the 4-pose photo strip" />
+        </div>
+
+        <div id="handoff-link-status" class="link-status-pill" role="status">
+          building scannable QR card...
+        </div>
+
+        <div class="cta-stack">
+          <div class="cta-two-col">
+            <button type="button" id="btn-handoff-download-qr" class="btn btn-primary btn-lg">
+              Download QR
+            </button>
+            <button type="button" id="btn-handoff-send" class="btn btn-accent btn-lg">
+              Share QR
+            </button>
+          </div>
+          <button type="button" id="btn-handoff-try-again" class="btn btn-secondary">
+            Open QR &amp; link options
+          </button>
+          <button type="button" id="btn-handoff-simulate-friend" class="btn btn-outline">
+            Finish their half right here
+          </button>
+          <div class="cta-inline-row">
+            <button type="button" id="btn-handoff-retake" class="btn btn-ghost">
+              Retake
+            </button>
+            <button type="button" id="btn-handoff-start-own" class="btn btn-ghost">
+              Start your own
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           VIEW 5: COMPLETED STRIP RESULT (★ your strip + Post-Capture Filter Studio)
+           ============================================================ -->
+      <section id="view-result" class="view" aria-labelledby="result-title" hidden>
+        <div class="result-header">
+          <h2 id="result-title" class="strip-badge-title">
+            <span class="star-glyph" aria-hidden="true">★</span>
+            <span>your strip</span>
+          </h2>
+          <p id="result-subtitle" class="section-subcopy">4 poses · 1 song · 2 cities · 3:4 portrait frames</p>
+        </div>
+
+        <div class="strip-canvas-stage">
+          <div id="result-loading" class="strip-loading hidden" aria-live="polite">developing strip...</div>
+          <div class="result-strip-wrap">
+            <img id="result-strip-preview" class="strip-preview-img is-clickable" alt="Completed Other Half photo strip" />
+            <span id="result-compare-badge" class="compare-pill compare-pill-strip hidden">original</span>
+          </div>
+        </div>
+
+        <!-- Post-Capture 15-Filter Photography Studio -->
+        <div class="filter-studio-card">
+          <div class="filter-studio-head">
+            <div class="filter-mode-meta">
+              <span class="filter-mode-badge">strip filter</span>
+              <strong id="result-filter-active-name" class="filter-active-name">Natural</strong>
+            </div>
+            <div class="filter-head-actions">
+              <button type="button" id="btn-result-compare" class="mini-action-btn" aria-pressed="false" title="Compare original vs filtered strip">
+                compare
+              </button>
+              <button type="button" id="btn-result-filter-reset" class="mini-action-btn" title="Restore original unfiltered photos">
+                reset
+              </button>
+            </div>
+          </div>
+
+          <div id="result-filter-tabs" class="filter-tabs" role="tablist" aria-label="Strip filter collections"></div>
+
+          <div class="filter-rail-wrap">
+            <button type="button" id="btn-result-rail-prev" class="rail-nav-btn" aria-label="Scroll strip filters left">‹</button>
+            <div id="result-filter-strip" class="filter-strip" role="radiogroup" aria-label="Choose a strip filter"></div>
+            <button type="button" id="btn-result-rail-next" class="rail-nav-btn" aria-label="Scroll strip filters right">›</button>
+          </div>
+
+          <div class="intensity-row">
+            <label for="range-result-intensity" class="zoom-label">intensity</label>
+            <input type="range" id="range-result-intensity" class="zoom-slider" min="0" max="100" step="1" value="100" aria-label="Strip filter intensity percentage" />
+            <span id="result-intensity-val" class="zoom-value">100%</span>
+          </div>
+        </div>
+
+        <!-- Strip Paper Theme & Seam Controls -->
+        <div class="result-controls-card">
+          <div class="control-group">
+            <span class="control-label">paper</span>
+            <div id="result-theme-swatches" class="swatch-row" role="radiogroup" aria-label="Change strip paper theme"></div>
+          </div>
+
+          <div class="control-group control-group-inline">
+            <span class="control-label">seam</span>
+            <button type="button" id="btn-toggle-seam" class="chip-btn" aria-pressed="false">
+              seamless
+            </button>
+            <button type="button" id="btn-open-save-modal" class="chip-btn">
+              zoom strip
+            </button>
+          </div>
+        </div>
+
+        <!-- Result Primary Actions -->
+        <div class="cta-stack">
+          <div class="cta-two-col">
+            <button type="button" id="btn-result-share" class="btn btn-primary btn-lg">
+              Share
+            </button>
+            <button type="button" id="btn-result-save" class="btn btn-accent btn-lg">
+              Save image
+            </button>
+          </div>
+          <button type="button" id="btn-result-qr" class="btn btn-secondary">
+            Get strip QR code
+          </button>
+          <div class="cta-inline-row">
+            <button type="button" id="btn-result-retake" class="btn btn-ghost">
+              Retake
+            </button>
+            <button type="button" id="btn-result-start-own" class="btn btn-ghost">
+              Start your own
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Status -->
+    <footer class="app-footer">
+      <p id="footer-mode-note" class="footer-note">
+        static mode · 3:4 portrait studio · compact QR cards work on any phone
+      </p>
+    </footer>
+  </div>
+
+  <!-- ============================================================
+       MODAL: SAVE THIS STRIP (Full-resolution Lightbox for Mobile/Desktop)
+       ============================================================ -->
+  <div id="modal-save" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-save-title">
+    <div class="modal-sheet modal-sheet-strip">
+      <div class="modal-head">
+        <h3 id="modal-save-title" class="modal-title">other half</h3>
+        <button type="button" id="btn-modal-save-close" class="btn-text-close">Close</button>
+      </div>
+      <div class="modal-strip-scroll">
+        <img id="modal-save-img" class="modal-strip-img" alt="High resolution Other Half photo strip" />
+      </div>
+      <p class="modal-tip">Tip: on iPhone or Android, you can also press and hold the strip to save directly to Photos.</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-modal-download" class="btn btn-primary btn-lg">
+          Save this strip
+        </button>
+        <button type="button" id="btn-modal-save-close-bottom" class="btn btn-secondary">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL: QR CODE CARD & COMPACT LINK SHEET
+       ============================================================ -->
+  <div id="modal-share" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-share-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="modal-share-title" class="modal-title">send QR code</h3>
+        <button type="button" id="btn-modal-share-close" class="btn-text-close">Close</button>
+      </div>
+      <p id="modal-share-note" class="modal-copy">
+        Download or share this QR card. Your friend scans it with their phone camera or Google Lens to open your 4 half-poses.
+      </p>
+      <div class="qr-card-stage">
+        <img id="modal-qr-img" class="qr-card-img" alt="Scannable Other Half QR code card" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btn-modal-download-qr" class="btn btn-primary btn-lg">
+          Download QR card
+        </button>
+        <button type="button" id="btn-modal-share-qr" class="btn btn-accent">
+          Share QR image
+        </button>
+        <button type="button" id="btn-modal-copy-link" class="btn btn-secondary">
+          Copy compact link instead
+        </button>
+        <button type="button" id="btn-modal-share-close-bottom" class="btn btn-ghost">
+          Close
+        </button>
+      </div>
+      <input type="hidden" id="input-share-url" />
+    </div>
+  </div>
+
+  <!-- Live Toast Feedback -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Offscreen Canvas for Photo Strip Rendering -->
+  <canvas id="strip-canvas" class="sr-only" aria-hidden="true"></canvas>
+
+  <!-- Application Scripts (Order matters; works on both GitHub Pages and file://) -->
+  <script src="js/filters-config.js"></script>
+  <script src="js/filters-engine.js"></script>
+  <script src="js/filter-ui.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/photo-generator.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/sharing.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
